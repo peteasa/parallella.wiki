@@ -4,7 +4,8 @@
 - [Getting started](Getting-started)
 - [Building Linux (parallella-yoctobuild)](Building-linux)
 - [Creating SD Card](Create-SD-card)
-- [Check it works](Hello-world-on-target)
+- [Check it works](Building-Hello-World)
+
 ****
 **More on FPGA development**
 - [Building FPGA (7020_hdmi)](Building-7020_hdmi)
@@ -14,5 +15,6 @@
 
 **More on Linux Distribution**
 - [Using smart update](Smart-update)
+
 ****
 - [Quick Start Command List](Quick-start)
