@@ -6,4 +6,4 @@ This project is an attempt to create an easy to use environment for the [Paralle
 | The Project | Tutorial | HDL Project | Examples Project | Yocto Project |
 |:---:|:---:|:---:|:---:|:---:|
 | [[images/nuvola/folder_home.png]] | [[images/nuvola/package_edutainment.png]] | [[images/nuvola/ksim_cpu.png]] | [[images/nuvola/source_c.png]] | [[images/nuvola/source_py.png]]|
-| [Main project](https://github.com/peteasa/parallella-yoctobuild) | [[Tutorials|Tutorial-index]] | [[HDL Project|https://github.com/peteasa/parallella-fpga]] | [[Examples Project|https://github.com/peteasa/examples]] | [[Yocto Project|https://github.com/peteasa/parallella-yoctobuild]] |
+| [Main project](https://github.com/peteasa/parallella/tree/elink-redesign) | [[Tutorials|Tutorial-index]] | [[HDL Project|https://github.com/peteasa/parallella-fpga/tree/elink-redesign]] | [[Examples Project|https://github.com/peteasa/examples/tree/elink-redesign]] | [[Yocto Project|https://github.com/peteasa/parallella-yoctobuild/wiki/Home]] |
