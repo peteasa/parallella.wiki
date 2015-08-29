@@ -2,18 +2,24 @@
 
 # Aims of the project
 
-This project started because it was difficult to create an image for the Parallella board that had associated matching kernel source.  Yocto is an obvious choice for creating this environment, however suffers from the limitation that there is little or no support for creating the cross compiler for the target needed to build the Epiphany SDK.
+This project started because it was difficult to create a HDL design and build an SD Card image for the Parallella board that had associated matching kernel source.  Yocto is an obvious choice for creating the Linux environment, however suffers from the limitation that there is little or no support for creating the cross compiler for the target needed to build the Epiphany SDK.
 
-The intention is to create a collection of generic Yocto classes that will assist future developers creating cross compilers for the target.  This project is the first step to creating these classes and aims to implement the classes for at least the Epiphany processor.  If this project works then it will be possible to easily create a cross compiler for other processors for example AVR.
+What this project provides is a cohesive set of tools and source code that have been proven to work together because the correct git commits from the various submodules have been selected and proven to work.
 
-Yocto allows a project to be split into separate cohesive parts each build with a separate recipe. In addition it allows recipes to inherit or include and override definitions contained in these recipes.  Thus this project is divided into parts:
+# In more detail
 
-- meta-epiphany: this will contain all things to do with building code for the epiphany processor and in theory could be independent of the target machine.
-- meta-parallella: this is effectively a board support package for the parallella target and is based on work done by Nathan Rossi
-- poky: this is a temporary clone of the Yocto poky repository, needed because poky scripts need modification for the Epiphany processor and some small changes are required to make the cross-target scripts to work.
+With this project it is now possible to start with an HDL design, create the necessary Linux Kernel drivers and create a Linux distribution that includes this design that can be loaded onto the Parallella board either via a web based update (using smart) or by creating an SD card.
 
-The remaining Yocto recipes are pulled in directly from source.  meta-xilinx provides recipes used to build for the Xilinx Zynq processor used on the Parallella board. 
+The Yocto environment also creates, from source, as part of the build the Epiphany SDK.  Epiphany software can be developed on the build machine using Eclipse and then either copied to the Parallella board or can be built into the Yocto build environment so that Epiphany software can be released via the same Linux distribution channels available for the rest of the Linux applications.
 
-Once complete the Yocto environment will build a distribution for the prototype board (the target) so you can use [Smart](https://labix.org/smart) to update packages (including Epiphany application releases), it will also produce an SDK so that you can use Yocto Eclipse or any IDE to develop Epiphany code on the build machine or a development machine and then copy this to the board, or include the Epiphany code (the cross-target) in the distribution.  It will also produce a complete SD card image so that you can boot the board from sd card rather than update via the smart package manager.  At the time of writing all these steps have been proven but the final integration of the Epiphany SDK into Yocto is a remaining task.  A couple of scripts are provided for manual building of the Epiphany SDK one to run on the target, one to run on the development machine after the Yocto SDK is installed.
+# Say that again!?
 
-There is more work to do so look at the [[Developer notes|Developer-notes]] if you want to help with this work.
+Lets expand a bit on the above paragraphs, with the example of the Epiphany Hello World example, to help understand the implications:
+
+- The developer can compile the Epiphany Hello World program on the build machine using the Yocto SDK
+- or the developer can compile the Hello World program on the target parallella board
+- Lets suppose that the developer implements a new FPGA module (in 7020_hdmi) to provide a new feature for the elink to extend the hello world example in some way, for example adding the ability to interrupt the ARM CPU when the core has posted the message.  This would perhaps require a new PL->PS interrupt line and a register that the epiphany chip can use to activate the interrupt.  This work can be done with Vivado in the parallella-fpga submodule and the associated device tree can be built using the xilinx device tree tcl scripts using the device-tree-xlnx submodule.
+- Any new drivers that are needed to support the FPGA that the developer adds to the elink-redesign project (7020_hdmi) can also be developed in the same SDK environment using Eclipse as the development IDE.  See the examples/kernel code for a hint at how to do this.
+- Now to pulling it all together and creating an SD card to prove the new design.  Yocto allows a project to be split into separate cohesive parts each build with a separate recipe. In addition it allows recipes to inherit or include and override definitions contained in these recipes.  Thus to build the new design into the linux kernel only requires the developer to change or create a simple recipe in the Yocto environment.  The parallella-yoctobuild/meta-example layer give you an idea about what has to be added.  The minimum is to add a definition for a new image (just like parallella-yoctobuild/meta-example/recipes/images/hdmi-image-example.bb) and if necessary a new bitstream (just like parallella-yoctobuild/meta-example/recipes-bsp/bitstream & device-tree).
+
+A Tutorial for all the steps necessary is found in the [[getting started|Getting-started]] tutorial.
