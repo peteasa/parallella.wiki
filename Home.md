@@ -1,1 +1,9 @@
-Welcome to the parallella wiki!
+### Introduction
+
+This project is an attempt to create an easy to use environment for the [Parallella board](https://www.parallella.org/).  The aim is to produce a working environment for a developer to take an idea from concept to working release on the Parallella platform. The Xilinx tools are required to build the parallella fpga and a few build essentials are required for the Yocto Linux build, but after that the job of ensuring that the matching Linux, Analog Devices hdl, Open Hardware is provided by choosing the appropriate branch in this repository and checking out the matching submodules. 
+
+### Navigation
+| The Project | Tutorial | HDL Project | Examples Project | Yocto Project |
+|:---:|:---:|:---:|:---:|:---:|
+| [[images/nuvola/folder_home.png]] | [[images/nuvola/package_edutainment.png]] | [[images/nuvola/ksim_cpu.png]] | [[images/nuvola/source_c.png]] | [[images/nuvola/source_py.png]]|
+| [Main project](https://github.com/peteasa/parallella-yoctobuild) | [[Tutorials|Tutorial-index]] | [[HDL Project|https://github.com/peteasa/parallella-fpga]] | [[Examples Project|https://github.com/peteasa/examples]] | [[Yocto Project|https://github.com/peteasa/parallella-yoctobuild]] |
