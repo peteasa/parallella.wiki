@@ -1,5 +1,7 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
+<sup>[[Previous - Building Linux|Building-linux]] [[Next - Check it works|Building-Hello-World]]</sup>
+
 Ref: http://git.yoctoproject.org/cgit.cgi/poky/tree/README.hardware
 
 The exact device path to your SD card depends on your Linux distribution and computer setup. Use the command

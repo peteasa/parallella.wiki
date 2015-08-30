@@ -1,5 +1,7 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
+<sup>[[Previous - Building the FPGA|Building-7020_hdmi]] [[Next - Using smart update|Smart-update]]</sup>
+
 Build the Yocto SDK on the build machine
 
 ```bash
