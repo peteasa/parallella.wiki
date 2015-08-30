@@ -1,6 +1,6 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-<sup>[[../images/nuvola/1leftarrow.png]][[Develop with Eclipse|Hello-world-on-build-machine]][[../images/nuvola/1rightarrow.png]][[Quick Start Summary|Quick-start]]</sup>
+<sup>[[https://github.com/peteasa/parallella-yoctobuild/wiki/images/nuvola/1leftarrow.png]][[Develop with Eclipse|Hello-world-on-build-machine]][[https://github.com/peteasa/parallella-yoctobuild/wiki/images/nuvola/1rightarrow.png]][[Quick Start Summary|Quick-start]]</sup>
 
 ### Introduction
 
