@@ -7,39 +7,39 @@
 Clone https://github.com/peteasa/parallella.git repository:
 
 ```bash
-git clone https://github.com/peteasa/parallella.git
+$ git clone https://github.com/peteasa/parallella.git
 ```
 
 then in the parallella directory run:
 
 ```bash
-cd parallella
-./initgitsubmodules.sh
+$ cd parallella
+$ ./initgitsubmodules.sh
 ```
 
 Alternatively if you are updating to the latest version:
 
 ```bash
-source updatesubmodules.sh
+$ source updatesubmodules.sh
 ```
 
 Before you start for the kernel and linux build ensure you have the necessary linux build tools
 
 ```bash
-sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
+$ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
 ```
 
 Start the Yocto build
 
 ```bash
-cd parallella-yoctobuild
-source prepareyoctobuild.sh
+$ cd parallella-yoctobuild
+$ source prepareyoctobuild.sh
 ```
 
 This will change the path to the parallella-yoctobuild/build_parallella folder where you can build the yocto release
 
 ```bash
-bitbake hdmi-image-example
+$ bitbake hdmi-image-example
 ```
 
 DONT FORGET: do not press CTRL-C `more than once` to stop a bitbake build because you can corrupt the cache and cause many hours of failing builds for unexplained reasons.
@@ -72,26 +72,26 @@ MACHINE_DEVICETREE = " \
 Copy the hello world folders to the target
 
 ```bash
-cd parallella/examples/epiphany
-rcp -r ./hello_world root@parallella-hdmi.local:/home/root
-rcp setup-epiphany-sdk-on-target.sh root@parallella-hdmi.local:/home/root
+$ cd parallella/examples/epiphany
+$ rcp -r ./hello_world root@parallella-hdmi.local:/home/root
+$ rcp setup-epiphany-sdk-on-target.sh root@parallella-hdmi.local:/home/root
 
 ```
 
 ssh to the parallella and compile the hello world program
 
 ```bash
-ssh root@parallella-hdmi.local
-source setup-epiphany-sdk-on-target.sh
-cd hello_world
-make
+$ ssh root@parallella-hdmi.local
+$ source setup-epiphany-sdk-on-target.sh
+$ cd hello_world
+$ make
 
 ```
 
 Run the hello world program on the parallella
 
 ```bash
-/usr/epiphany/bin/hello_world
+$ /usr/epiphany/bin/hello_world
 ```
 
 ### List of commands to build hello world application on the build machine ###
@@ -99,54 +99,54 @@ Run the hello world program on the parallella
 Build the Yocto SDK on the build machine
 
 ```bash
-cd parallella-yoctobuild/build_parallella
-bitbake -c populate_sdk hdmi-image-example
+$ cd parallella-yoctobuild/build_parallella
+$ bitbake -c populate_sdk hdmi-image-example
 ```
 
 Install the SDK on the build machine (install using the default settings) and create the folder for the SDK on the system and change the owner to yourid (ie if your linux name is jess then your home folder will be /home/jess and you should use chown jess:jess /opt/poky below:
 
 ```bash
-sudo mkdir /opt/poky
-sudo chown yourid:yourid /opt/poky
-tmp/deploy/sdk/poky-glibc-x86_64-hdmi-image-debug-armv7ahf-vfp-neon-toolchain-1.8.sh
+$ sudo mkdir /opt/poky
+$ sudo chown yourid:yourid /opt/poky
+$ tmp/deploy/sdk/poky-glibc-x86_64-hdmi-image-debug-armv7ahf-vfp-neon-toolchain-1.8.sh
 ```
 
 Install the SDK paths into environment
 
 ```bash
-source /opt/poky/1.8/environment-setup-armv7ahf-vfp-neon-poky-linux-gnueabi
+$ source /opt/poky/1.8/environment-setup-armv7ahf-vfp-neon-poky-linux-gnueabi
 ```
 
 Setup the Epiphany specific environment
 
 ```bash
-cd examples/epiphany
-source setup-epiphany-sdk-in-poky-sdk.sh
+$ cd examples/epiphany
+$ source setup-epiphany-sdk-in-poky-sdk.sh
 
 ```
 
 Build the Hello world application
 
 ```bash
-cd hello-world
-make
+$ cd hello-world
+$ make
 
 ```
 
 Copy to the target
 
 ```bash
-rcp ./host/hello_world root@parallella-hdmi.local:/home/root
-rcp ./epiphany/e_hello_world.srec root@parallella-hdmi.local:/usr/epiphany/bin/
+$ rcp ./host/hello_world root@parallella-hdmi.local:/home/root
+$ rcp ./epiphany/e_hello_world.srec root@parallella-hdmi.local:/usr/epiphany/bin/
 
 ```
 
 Run on the target
 
 ```bash
-ssh root@parallella-hdmi.local
-source setup-epiphany-sdk-on-target.sh
-./hello_world
+$ ssh root@parallella-hdmi.local
+$ source setup-epiphany-sdk-on-target.sh
+$ ./hello_world
 
 ```
 

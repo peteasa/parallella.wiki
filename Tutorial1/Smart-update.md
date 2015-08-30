@@ -25,23 +25,23 @@ First configure Apache2
 Then configure the folder permissions
 
 ```
-sudo chown -R tutorial:www-data /home/tutorial/parallella/parallella-yoctobuild/build_parallella/tmp/deploy/rpm
+$ sudo chown -R tutorial:www-data /home/tutorial/parallella/parallella-yoctobuild/build_parallella/tmp/deploy/rpm
  2012  sudo chmod -R g+s /home/tutorial/parallella/parallella-yoctobuild/build_parallella/tmp/deploy/rpm
 ```
 
 Now on the target it is possible to load from the website the list of sources available:
 
 ```
-smart channel -y --add all type=rpm-md baseurl=http://buildmachine.local/rpm/all
-smart channel -y --add armv7ahf_vfp_neon type=rpm-md baseurl=http://buildmachine.local/rpm/armv7ahf_vfp_neon
-smart channel -y --add parallella_hdmi type=rpm-md baseurl=http://buildmachine.local/rpm/parallella_hdmi
-smart update
-smart channel --show
-smart query --show-summary
-smart query --name=git
-smart info git
-smart install coreutils-doc-8.22-r0@armv7ahf_vfp_neon
-smart upgrade
+$ smart channel -y --add all type=rpm-md baseurl=http://buildmachine.local/rpm/all
+$ smart channel -y --add armv7ahf_vfp_neon type=rpm-md baseurl=http://buildmachine.local/rpm/armv7ahf_vfp_neon
+$ smart channel -y --add parallella_hdmi type=rpm-md baseurl=http://buildmachine.local/rpm/parallella_hdmi
+$ smart update
+$ smart channel --show
+$ smart query --show-summary
+$ smart query --name=git
+$ smart info git
+$ smart install coreutils-doc-8.22-r0@armv7ahf_vfp_neon
+$ smart upgrade
 ```
 
 Or create a channel file on the web site with the following content:
@@ -60,7 +60,7 @@ baseurl = http://buildmachine.local/rpm/parallella_hdmi
 and then add these in one command
 
 ```
-smart channel -y --add http://buildmachine.local/rpms
+$ smart channel -y --add http://buildmachine.local/rpms
 ```
 
 <sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Develop with Eclipse|Hello-world-on-build-machine]]  [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Quick Start Summary|Quick-start]]</sup>
