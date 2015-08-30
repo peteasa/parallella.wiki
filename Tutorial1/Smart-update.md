@@ -1,6 +1,6 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-<sup>[[Previous - Develop with Eclipse|Hello-world-on-build-machine]]</sup>
+<sup>[[images/nuvola/1leftarrow.png]][[Develop with Eclipse|Hello-world-on-build-machine]][[images/nuvola/1rightarrow.png]][[Quick Start Summary|Quick-start]]</sup>
 
 ### Introduction
 
