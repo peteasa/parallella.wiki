@@ -1,6 +1,6 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-<sup>[[Previous - Creating the SD Card|Create-SD-card]] [[Next - Building the FPGA]](Building-7020_hdmi)</sup>
+<sup>[[Previous - Creating the SD Card|Create-SD-card]] [[Next - Building the FPGA|Building-7020_hdmi]]</sup>
 
 
 Copy the hello world folders to the target
