@@ -1,18 +1,60 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-**WORK IN PROGRESS**
+<sup>[[Previous - Initial Setup|Getting-started]] [[Next - Creating the SD Card|Create-SD-card]]</sup>
 
-Before you start for the kernel and linux build
-```bash
-$ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
+### Configuring the Linux distribution
+
+In the previous step the parallella-yoctobuild submodule was populated with various folders and submodules from the [[Yocto project and community|https://www.yoctoproject.org/about]].  The basic principle of Yocto is that there are recipes built in layers with increasing priority.  By defining a new layer (meta-example) in this case, we can inherit build steps from other layers to construct a Linux distribution that is taylored to our own requirements.  Because we inherit most of the complex build steps we only have to override a few details to build our system.  Look in parallella/parallella-yoctobuild/meta-example/conf/layer.conf to see that we are adding recipes from our .bb files from any folder named recipes* under meta-example.
+
 ```
-Prepare the yocto environment and move to the build_parallella folder
+BBFILES := "${BBFILES} ${LAYERDIR}/recipes*/*/*.bb"
+BBFILES += " ${LAYERDIR}/recipes*/*/*.bbappend"
+```
+
+This layer.conf file is the way that the build scripts (bitbake) find our image definition file at parallella/parallella-yoctobuild/meta-example/recipes/images/hdmi-image-example.bb.  In the image definition file hdmi-image-example.bb I have given some examples of packages that might be added to the distribution, try adding i2c-tools to the list by specifying the addition of i2c-tools:
+
+```
+IMAGE_INSTALL += "i2c-tools"
+```
+
+This will instruct the build scripts (bitbake) to look for, and add the receipe found in parallella/parallella-yoctobuild/poky/meta/recipes-devtools/i2c-tools/i2c-tools_3.1.1.bb.
+
+### Configuring the Linux Kernel
+
+The layer configuration file parallella/parallella-yoctobuild/meta-example/conf/layer.conf also causes the build scripts (bitbake) to read our linux .bbappend file found at parallella/parallella-yoctobuild/meta-example/recipes-kernel/linux/linux-analogdevicesinc_3.19.bbappend.  Look at the contents of that file and see that we are adding to the SRC_URI the kernel config snippet parallella/parallella-yoctobuild/meta-example/recipes-kernel/linux/files/hdmikernelConfigAdditions-example.cfg. That file at present is empty, however if you add, for example a xilinx dma block to the FPGA, you may want to add the necessary kernel config to include the xilinx drivers.  Two other kernel config snippets are provided (perf.cfg and stap.cfg) to show you that the normal kernel config commands are added to these files.
+
+### Updating the device tree
+
+The device tree files are found in parallella/parallella-yoctobuild/meta-example/conf/machine/boards/parallella and these are included in the device tree by the device-tree.bbappend file at parallella/parallella-yoctobuild/meta-example/recipes-bsp/device-tree/device-tree.bbappend.  So adding for example a xilinx dma block to the FPGA will require and update, or additional device tree dts / dtsi file to be added.
+
+I will cover this further in a future tutorial.
+
+### Updating the bitstream
+
+Adding a new bitstream to the build is also performed by an update to the .bbappend file found at parallella/parallella-yoctobuild/meta-example/recipes-bsp/bitstream/parallella-hdmi-bitstream.bbappend.  The bitstream is loaded from a git repository that could be a local bare repository for example:
+
+```
+SRC_URI = "git://~/parallella/examples.git"
+```
+
+and the appropriate git commit ID is specified in the SRCREV definition.
+
+### Preparing to build linux
+
+Now you have had a very quick overview of the files that define the distribution it is time to actually sit back and wait for the build machine to build Linux.
+
+In the folder parallella/parallella-yoctobuild/ prepare the yocto environment and move to the build_parallella folder by typing
+
 ```bash
-$ cd parallella-yoctobuild
 $ source prepareyoctobuild.sh
 ```
+
 Do the Yocto build
 ```bash
 $ bitbake hdmi-image-example
 ```
-Then create the SD card from the files in folder ./parallella-yoctobuild/build_parallella/tmp/deploy/images/parallella-hdmi.  
+
+Then create the SD card from the files in folder parallella/parallella-yoctobuild/build_parallella/tmp/deploy/images/parallella-hdmi.
+
+
+<sup>[[Previous - Initial Setup|Getting-started]] [[Next - Creating the SD Card|Create-SD-card]]</sup>
