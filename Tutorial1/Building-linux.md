@@ -1,6 +1,6 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-<sup>[[Previous - Initial Setup|Getting-started]] [[Next - Creating the SD Card|Create-SD-card]]</sup>
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Initial Setup|Getting-started]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Creating the SD Card|Create-SD-card]]</sup>
 
 ### Configuring the Linux distribution
 
@@ -56,5 +56,4 @@ $ bitbake hdmi-image-example
 
 Then create the SD card from the files in folder parallella/parallella-yoctobuild/build_parallella/tmp/deploy/images/parallella-hdmi.
 
-
-<sup>[[Previous - Initial Setup|Getting-started]] [[Next - Creating the SD Card|Create-SD-card]]</sup>
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Initial Setup|Getting-started]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Creating the SD Card|Create-SD-card]]</sup>

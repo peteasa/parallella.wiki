@@ -1,7 +1,6 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-<sup>[[Previous - Creating the SD Card|Create-SD-card]] [[Next - Building the FPGA|Building-7020_hdmi]]</sup>
-
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Creating the SD Card|Create-SD-card]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Building the FPGA|Building-7020_hdmi]]</sup>
 
 Copy the hello world folders to the target
 
@@ -28,4 +27,5 @@ Run the hello world program on the parallella
 /usr/epiphany/bin/hello_world
 ```
 
-<sup>[[Previous - Creating the SD Card|Create-SD-card]] [[Next - Building the FPGA]](Building-7020_hdmi)</sup>
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Creating the SD Card|Create-SD-card]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Building the FPGA|Building-7020_hdmi]]</sup>
+

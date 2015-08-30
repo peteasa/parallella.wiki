@@ -1,6 +1,6 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-<sup>[[Previous - Building Linux|Building-linux]] [[Next - Check it works|Building-Hello-World]]</sup>
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Building Linux|Building-linux]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Check it works|Building-Hello-World]]</sup>
 
 Ref: http://git.yoctoproject.org/cgit.cgi/poky/tree/README.hardware
 
@@ -63,3 +63,5 @@ $ sync; sync
 ```
 
 I suggest putting these commands into a script.  As this is build machine specific I will leave that as an exercise for the reader!
+
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Building Linux|Building-linux]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Check it works|Building-Hello-World]]</sup>

@@ -1,6 +1,6 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
-<sup>[[Previous - Building the FPGA|Building-7020_hdmi]] [[Next - Using smart update|Smart-update]]</sup>
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Building the FPGA|Building-7020_hdmi]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Using smart update|Smart-update]]</sup>
 
 Build the Yocto SDK on the build machine
 
@@ -55,3 +55,5 @@ source setup-epiphany-sdk-on-target.sh
 ./hello_world
 
 ```
+
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Building the FPGA|Building-7020_hdmi]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Using smart update|Smart-update]]</sup>

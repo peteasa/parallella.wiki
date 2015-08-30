@@ -1,5 +1,7 @@
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Getting started</sup>
 
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Using smart update|Smart-update]]</sup>
+
 ### List of basic commands needed to produce your first Linux build ###
 
 Clone https://github.com/peteasa/parallella.git repository:
@@ -148,3 +150,4 @@ source setup-epiphany-sdk-on-target.sh
 
 ```
 
+<sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Using smart update|Smart-update]]</sup>
