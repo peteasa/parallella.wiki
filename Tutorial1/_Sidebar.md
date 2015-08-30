@@ -17,4 +17,6 @@
 - [Using smart update](Smart-update)
 
 ****
+**Summary and Quick Start**
+
 - [Quick Start Command List](Quick-start)

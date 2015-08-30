@@ -1,1 +1,1 @@
- [[Home]] | [[About|parallella-overview]] | [[Verilog|]] | [[Examples|]] | [[Yocto Linux|https://github.com/peteasa/parallella-yoctobuild/wiki/Home]] | [[Credits|https://github.com/peteasa/parallella-yoctobuild/wiki/Acknowledgement-and-Credits]]
+ [[Home]] | [[About|parallella-overview]] | [[Verilog|]] | [[Examples|]] | [[Yocto Build|https://github.com/peteasa/parallella-yoctobuild/wiki/Home]] | [[Credits|https://github.com/peteasa/parallella-yoctobuild/wiki/Acknowledgement-and-Credits]]
