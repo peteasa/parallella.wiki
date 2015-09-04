@@ -8,15 +8,25 @@ For the FPGA development with this project:  Install vivado 2014.4.1
 
 I have chosen to take a small set of library objects from those found at https://github.com/analogdevicesinc/hdl because building the whole library takes quite a bit of time with no real gain for this project.  However I have taken the snapshot in a way that allows you to add from that library very easily if you have a project that requires more.
 
-So in addition I build the Analog Devices Inc libraries at parallella-fpga/AdiHDLLib.  The method is quite easy.. just run make..
+I have also added a top level Makefile and archived the first version of the 7020_hdmi project.. So to build the Analog Devices Inc libraries at parallella-fpga/AdiHDLLib and the two projects (7020_hdmi and 7010_hdmi).  The method is quite easy.. just run make..
 
 ```bash
 $ /opt/xilinx/Vivado/2014.4/settings64.sh
-$ cd parallella/parallella-fpga/AdiHDLLib
+$ cd parallella/parallella-fpga
 $ make
 ```
 
-At the time of writing I am just getting up to speed on what Vivado pulls into its project folder and what it leaves in the referenced libraries so its possible that the above step is not needed, but for now I include it just to make sure!
+At the time of writing I have not proven this version of the fpga.. however this project is intended as a development environment so the advantage of creating the 7010_hdmi project is greater than the risk of finding that the 7020_hdmi project is now broken.  If you have problems just checkout the version of parallella-fpga with the tag **beta1** and go back to that version with only the 7020_hdmi project before the archive changes.
+
+```bash
+$ cd parallella/parallella-fpga
+$ git checkout tags/beta1
+```
+
+Let me know how you get on...
+
+[Feedback is always welcome](https://parallella.org/forums/viewtopic.php?f=49&t=3180)
+
 
 ### FPGA development
 
