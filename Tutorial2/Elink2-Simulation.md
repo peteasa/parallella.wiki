@@ -6,6 +6,8 @@ Simulation of designs is an important part of the development cycle.  I have not
 
 First I have only proven this with Xilinx Vivado 2014.4.1 and before starting built the fpga project in parallella/parallella-fpga. See [[Building the FPGA|Building-7020_hdmi]] for a brief guide.
 
+Second this description is written with respect to the 7020_hdmi project, however there is also a 7010_hdmi project and that also has a [[Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7010_hdmi/Elink2.tcl]] script so make sure that you use the correct script and that the file paths in the script are correct for your environment.
+
 
 ### Preparation
 
