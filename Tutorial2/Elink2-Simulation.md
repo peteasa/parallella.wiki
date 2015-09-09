@@ -28,7 +28,7 @@ In Vivado normally I run synthesis prior to simulation to check that the design 
 
 ### Have a go at stepping throught the simplest test run
 
-To start the simulator navigate to {Flow Navigator; Simulation; Run Simulation} and select the Behavioural Simulation option.  With a text editor edit the simulation tcl script [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7020_hdmi/Elink2.tcl]] and at the end of that script file comment out all the steps apart from the eCfgRegWrite function then save the file:
+To start the simulator navigate to {Flow Navigator; Simulation; Run Simulation} and select the Behavioural Simulation option.  With a text editor, edit the simulation tcl script [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7020_hdmi/Elink2.tcl]] and at the end of that script file comment out all the steps apart from the eCfgRegWrite function then save the file:
 
 ```
 # Uncomment this for eCfgRegWrite
@@ -50,7 +50,7 @@ Now press F8 and notice that mi_addr[11:0] shows 0x40 and mi_din[31:0] shows 0x1
 
 Now press <SHIFT F2> and the second breakpoint is reached in $sources_1/ipshared/adapteva.com/eCfg_v1_0/909fbb94/hdl/ecfg.v 242.  At this point the second value has been read from wdata_ecfg and the second address has been read from waddr_ecfg.  Notice that mi_addr[11:0] shows 0x44.
 
-The yellow cursor on the Waveform window marks the point at which the trace will be zoomed if you move <CTRL mouse wheel> or press the zoom in button on the window boarder then the trace will expand to show more details.
+The yellow cursor on the Waveform window marks the point at which the trace will be zoomed if you move <CTRL mouse wheel> or press the zoom in button on the window border then the trace will expand to show more details.
 
 [[ReadingECfgRegisters.png]]
 
