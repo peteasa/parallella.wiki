@@ -50,9 +50,9 @@ Now in vivado navigate to {Tools; Run tcl Script} and select that Elink2.tcl scr
 
 Now press F8 and notice that mi_addr[11:0] shows 0x40 and mi_din[31:0] shows 0x1.  F8 moves on one step in the simulator, typically all the steps happen in parallel in the hardware but the software simulator cant show that so you have to press F8 a lot to get the Waveform window to update.
 
-Now press <SHIFT F2> and the second breakpoint is reached in $sources_1/ipshared/adapteva.com/eCfg_v1_0/909fbb94/hdl/ecfg.v 242.  At this point the second value has been read from wdata_ecfg and the second address has been read from waddr_ecfg.  Notice that mi_addr[11:0] shows 0x44.
+Now press \<SHIFT F2\> and the second breakpoint is reached in $sources_1/ipshared/adapteva.com/eCfg_v1_0/909fbb94/hdl/ecfg.v 242.  At this point the second value has been read from wdata_ecfg and the second address has been read from waddr_ecfg.  Notice that mi_addr[11:0] shows 0x44.
 
-The yellow cursor on the Waveform window marks the point at which the trace will be zoomed if you move <CTRL mouse wheel> or press the zoom in button on the window border then the trace will expand to show more details.
+The yellow cursor on the Waveform window marks the point at which the trace will be zoomed if you move \<CTRL mouse wheel\> or press the zoom in button on the window border then the trace will expand to show more details.
 
 [[ReadingECfgRegisters.png]]
 
