@@ -52,6 +52,8 @@ Now press <SHIFT F2> and the second breakpoint is reached in $sources_1/ipshared
 
 The yellow cursor on the Waveform window marks the point at which the trace will be zoomed if you move <CTRL mouse wheel> or press the zoom in button on the window boarder then the trace will expand to show more details.
 
+[[ReadingECfgRegisters.png]]
+
 ### Other test runs
 
 proc eCfgRegWrite - provides breakpoints for significant places in the read and write of eCfg registers that configure the elink2 for the test run.
@@ -66,6 +68,6 @@ proc WriteElinkGold - traces the flow of data from axi_traffic_controller -> the
 
 The Vivado simulator is quite primitive, however with the use of the tcl scripts it is possible to investigate the design and even automate design verification tests.  I hope that this quick guide has helped getting started with the Vivado simulator.
 
-[Feedback is always welcome](https://parallella.org/forums/viewtopic.php?f=49&t=3180)
+[Feedback is always welcome](https://parallella.org/forums/viewtopic.php?f=51&t=1772&p=15815#p15815)
 
 <sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Elink2 Simulation</sup>
