@@ -26,7 +26,7 @@ If this modification is not made then the simulation run will appear to fail whe
 
 As part of the "Generation of Output Products" step (this should have occurred during the make process [[Building the FPGA|Building-7020_hdmi]]) the library hdl code is copied to the sources_1 folder.  Later as part of the simulation step it is these files that are compiled and simulated.  So ensure that the file is present.  If the "Generation of Output Products" step has used different paths and the folder 030c79bb does not exist then modify the file paths in [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7020_hdmi/Elink2.tcl]] to match the paths that are present.  Also in that script file modify the sources_1 and imports paths to match your configuration.  If the clone of the parallella project is in the home directory and you launch vivado from the desktop icon then there should be no problems!
 
-In Vivado normally I run synthesis prior to simulation to check that the design is ok first (Run Synthesis stop).
+In Vivado normally I run synthesis prior to simulation to check that the design is ok first (Run Synthesis step).
 
 ### Have a go at stepping throught the simplest test run
 
@@ -66,7 +66,7 @@ If you run the simulation till all the stages are complete (done <= 3'b111) then
 <li>rdata0_out - contains associated 5 data values read from elink</li>
 <li>rdata1_out - contains associated 5 data values read from elink</li></ul>
 
-waddr_ecfg, wdata_ecfg, raddr_ecfg, rdata1_ecfg_out are the configuration values written to configure elink and the readback of these.
+waddr_ecfg, wdata_ecfg, raddr_ecfg, rdata1_ecfg_out are the configuration values written to configure elink and the read back of these.
 
 Notice that if the elink reads from the wrong place the rdata* file will have deadbeef as the data or perhaps even the wrong data value.  If you are interested I have a patched version of esaxi_v1_0_S00_AXI.v that fixes this simulation data access problem.  I have decided that the issue is only with the simulation run and is not a real design issue, however sometimes its good to be able to see the whole thing working "correctly".
 
