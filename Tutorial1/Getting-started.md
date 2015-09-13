@@ -69,4 +69,6 @@ Better is to use a directory that is included in the .gitignore file for your wo
 
 In a future tutorial I will recommend a working folder for every section that you need to modify (for example `parallella-yoctobuild/meta-mywork` and `myexamples/fpga` / `myexamples.git`.  But for this getting started tutorial I will assume that you dont plan to make many changes and just plan to get used to the environment and what it has to offer.
 
+Click on the link below to continue the Getting Started tutorial and see how easy it is to build the Linux environment!
+
 <sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Building Linux|Building-linux]]</sup>

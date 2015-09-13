@@ -56,6 +56,20 @@ The yellow cursor on the Waveform window marks the point at which the trace will
 
 [[ReadingECfgRegisters.png]]
 
+### Viewing the results
+
+If you run the simulation till all the stages are complete (done <= 3'b111) then look in the folder 7020_hdmi/7020_hdmi.sim you will see that additional data files have been created with the address and data information read from the elink during the simulation run.
+
+waddr - contains the 5 addresses that are presented on the AXI bus to elink
+wdata - contains the associated 5 data values written to the elink.
+raddr - contains the 5 addresses that are presented on the AXI bus for read, notice they are in a different order
+rdata0_out - contains associated 5 data values read from elink
+rdata1_out - contains associated 5 data values read from elink
+
+waddr_ecfg, wdata_ecfg, raddr_ecfg, rdata1_ecfg_out are the configuration values written to configure elink and the readback of these.
+
+Notice that if the elink reads from the wrong place the rdata* file will have deadbeef as the data or perhaps even the wrong data value.  If you are interested I have a patched version of esaxi_v1_0_S00_AXI.v that fixes this simulation data access problem.  I have decided that the issue is only with the simulation run and is not a real design issue, however sometimes its good to be able to see the whole thing working "correctly".
+
 ### Other test runs
 
 Look in [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7020_hdmi/Elink2.tcl]] for the other functions:
@@ -86,7 +100,7 @@ Uncomment one of these at a time and try out the other simulation runs that I ha
 
 ### Conclusion
 
-The Vivado simulator is quite primitive, however with the use of the tcl scripts it is possible to investigate the design and even automate design verification tests.  I hope that this quick guide has helped getting started with the Vivado simulator.
+The Vivado simulator is very primitive and sometimes even gives the wrong output, however with the use of the tcl scripts it is possible to investigate the design and even automate design verification tests.  I hope that this quick guide has helped getting started with the Vivado simulator.
 
 [Feedback is always welcome](https://parallella.org/forums/viewtopic.php?f=51&t=1772&p=15815#p15815)
 
