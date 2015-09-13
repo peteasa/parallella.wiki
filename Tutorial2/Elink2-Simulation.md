@@ -60,11 +60,11 @@ The yellow cursor on the Waveform window marks the point at which the trace will
 
 If you run the simulation till all the stages are complete (done <= 3'b111) then look in the folder 7020_hdmi/7020_hdmi.sim you will see that additional data files have been created with the address and data information read from the elink during the simulation run.
 
-waddr - contains the 5 addresses that are presented on the AXI bus to elink
-wdata - contains the associated 5 data values written to the elink.
-raddr - contains the 5 addresses that are presented on the AXI bus for read, notice they are in a different order
-rdata0_out - contains associated 5 data values read from elink
-rdata1_out - contains associated 5 data values read from elink
+<ul><li>waddr - contains the 5 addresses that are presented on the AXI bus to elink</li>
+<li>wdata - contains the associated 5 data values written to the elink.</li>
+<li>raddr - contains the 5 addresses that are presented on the AXI bus for read, notice they are in a different order</li>
+<li>rdata0_out - contains associated 5 data values read from elink</li>
+<li>rdata1_out - contains associated 5 data values read from elink</li></ul>
 
 waddr_ecfg, wdata_ecfg, raddr_ecfg, rdata1_ecfg_out are the configuration values written to configure elink and the readback of these.
 
