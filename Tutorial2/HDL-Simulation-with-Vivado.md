@@ -1,4 +1,4 @@
-<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Elink2 Simulation</sup>
+<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / HDL Simulation with Vivado</sup>
 
 ### Introduction
 
@@ -6,16 +6,17 @@ Simulation of designs is an important part of the development cycle.  I have not
 
 First I have only proven this with Xilinx Vivado 2014.4.1 and before starting built the fpga project in parallella/parallella-fpga. See [[Building the FPGA|Building-7020_hdmi]] for a brief guide.
 
-Second this description is written with respect to the 7020_hdmi project, however there is also a 7010_hdmi project and that also has a [[Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7010_hdmi/Elink2.tcl]] script so make sure that you use the correct script and that the file paths in the script are correct for your environment.
+Second this description is written with respect to the 7020_hdmi project, however there is also a 7010_hdmi project and that also has a [[Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/a2725f0bd93006a2a28382732d565247286edb36/7010_hdmi/Elink2.tcl]] script so make sure that you use the correct script and that the file paths in the script are correct for your environment.
 
+Third this description is now old and references files in the older design https://github.com/peteasa/parallella-fpga/tree/a2725f0bd93006a2a28382732d565247286edb36.  You might consider trying the latest fpga design and using the Verilator simulator [[HDL Simulation with Verilator|HDL-Simulation-with-Verilator]].
 
 ### Preparation
 
 I use Linux Xilinx tools, so you may have to modify things a bit for the Windows tools if you use windows.
 
-The [[AdaptevaLib/ip_repo/axi_traffic_controller_1.0|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/AdaptevaLib/ip_repo/axi_traffic_controller_1.0/hdl/axi_traffic_controller_v1_0_M_AXI.v]] is used in the 7020_hdmi/7020_hdmi.srcs/sources_1/bd/elink_testbench block design to read and write hex address and data from / to files (look in [[7020_hdmi/7020_hdmi.sim|https://github.com/peteasa/parallella-fpga/tree/elink-redesign/7020_hdmi/7020_hdmi.sim]]) and present them to the elink2 and elink_gold subblocks.  [[elink_gold|https://github.com/peteasa/parallella-fpga/tree/elink-redesign/AdaptevaLib/elink-gold]] is a simulation of the elink connection so that RX and TX data can be presented to the elink2 subblock in the simulation.  In this design the data is written to registers or memory from a file and read from the same registers or memory and written to an output file that you will only see after the simulation has completed (rdata0_out, rdata1_out and rdata1_ecfg_out).
+The [[AdaptevaLib/ip_repo/axi_traffic_controller_1.0|https://github.com/peteasa/parallella-fpga/tree/a2725f0bd93006a2a28382732d565247286edb36/AdaptevaLib/ip_repo/axi_traffic_controller_1.0]] is used in the 7020_hdmi/7020_hdmi.srcs/sources_1/bd/elink_testbench block design to read and write hex address and data from / to files (look in [[7020_hdmi/7020_hdmi.sim|https://github.com/peteasa/parallella-fpga/tree/a2725f0bd93006a2a28382732d565247286edb36/7020_hdmi/7020_hdmi.sim]]) and present them to the elink2 and elink_gold subblocks.  [[elink_gold|https://github.com/peteasa/parallella-fpga/tree/a2725f0bd93006a2a28382732d565247286edb36/AdaptevaLib/elink-gold]] is a simulation of the elink connection so that RX and TX data can be presented to the elink2 subblock in the simulation.  In this design the data is written to registers or memory from a file and read from the same registers or memory and written to an output file that you will only see after the simulation has completed (rdata0_out, rdata1_out and rdata1_ecfg_out).
 
-The [[axi_traffic_controller_1.0|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/AdaptevaLib/ip_repo/axi_traffic_controller_1.0/hdl/axi_traffic_controller_v1_0_M_AXI.v]] verilog code has been updated to ignore the inbuilt comparision (setting read_mismatch <= 0)
+The [[axi_traffic_controller_1.0|https://github.com/peteasa/parallella-fpga/blob/a2725f0bd93006a2a28382732d565247286edb36/AdaptevaLib/ip_repo/axi_traffic_controller_1.0/hdl/axi_traffic_controller_v1_0_M_AXI.v]] verilog code has been updated to ignore the inbuilt comparision (setting read_mismatch <= 0)
 
 ```
 else if ((M_AXI_RVALID && axi_rready) && (M_AXI_RDATA != expected_rdata))
@@ -24,13 +25,13 @@ else if ((M_AXI_RVALID && axi_rready) && (M_AXI_RDATA != expected_rdata))
 
 If this modification is not made then the simulation run will appear to fail when actually it has succeeded.  Instead of using the read_mismatch register, compare the *_out file contents and check that the data written out of the simulation is correct to ensure that the simulation has succeeded.  Look in 7020_hdmi/7020_hdmi.srcs/sources_1/ipshared/adapteva/axi_traffic_controller_v1_0/030c79bb/hdl/axi_traffic_controller_v1_0_M_AXI.v to check that the above modification has been made.
 
-As part of the "Generation of Output Products" step (this should have occurred during the make process [[Building the FPGA|Building-7020_hdmi]]) the library hdl code is copied to the sources_1 folder.  Later as part of the simulation step it is these files that are compiled and simulated.  So ensure that the file is present.  If the "Generation of Output Products" step has used different paths and the folder 030c79bb does not exist then modify the file paths in [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7020_hdmi/Elink2.tcl]] to match the paths that are present.  Also in that script file modify the sources_1 and imports paths to match your configuration.  If the clone of the parallella project is in the home directory and you launch vivado from the desktop icon then there should be no problems!
+As part of the "Generation of Output Products" step (this should have occurred during the make process [[Building the FPGA|Building-7020_hdmi]]) the library hdl code is copied to the sources_1 folder.  Later as part of the simulation step it is these files that are compiled and simulated.  So ensure that the file is present.  If the "Generation of Output Products" step has used different paths and the folder 030c79bb does not exist then modify the file paths in [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/a2725f0bd93006a2a28382732d565247286edb36/7020_hdmi/Elink2.tcl]] to match the paths that are present.  Also in that script file modify the sources_1 and imports paths to match your configuration.  If the clone of the parallella project is in the home directory and you launch vivado from the desktop icon then there should be no problems!
 
 In Vivado normally I run synthesis prior to simulation to check that the design is ok first (Run Synthesis step).
 
 ### Have a go at stepping throught the simplest test run
 
-To start the simulator navigate to {Flow Navigator; Simulation; Run Simulation} and select the Behavioural Simulation option.  With a text editor, edit the simulation tcl script [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7020_hdmi/Elink2.tcl]] and at the end of that script file comment out all the steps apart from the eCfgRegWrite function then save the file:
+To start the simulator navigate to {Flow Navigator; Simulation; Run Simulation} and select the Behavioural Simulation option.  With a text editor, edit the simulation tcl script [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/a2725f0bd93006a2a28382732d565247286edb36/7020_hdmi/Elink2.tcl]] and at the end of that script file comment out all the steps apart from the eCfgRegWrite function then save the file:
 
 ```
 # Uncomment this for eCfgRegWrite
@@ -72,7 +73,7 @@ Notice that if the elink reads from the wrong place the rdata* file will have de
 
 ### Other test runs
 
-Look in [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/7020_hdmi/Elink2.tcl]] for the other functions:
+Look in [[7020_hdmi/Elink2.tcl|https://github.com/peteasa/parallella-fpga/blob/a2725f0bd93006a2a28382732d565247286edb36/7020_hdmi/Elink2.tcl]] for the other functions:
 
 proc eCfgRegWrite - provides breakpoints for significant places in the read and write of eCfg registers that configure the elink2 for the test run.
 
@@ -104,4 +105,4 @@ The Vivado simulator is very primitive and sometimes even gives the wrong output
 
 [Feedback is always welcome](https://parallella.org/forums/viewtopic.php?f=51&t=1772&p=15815#p15815)
 
-<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / Elink2 Simulation</sup>
+<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / HDL Simulation with Vivado</sup>
