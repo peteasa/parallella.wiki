@@ -47,17 +47,84 @@ I replace the oh [[build|https://github.com/parallella/oh/blob/master/elink/dv/b
 
 It is a relatively small task to keep the local versions of these files ([[dv_ctrl_local.v|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/ohLocal/common/dv/dv_ctrl_local.v]], [[dv_top_local.v|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/ohLocal/common/dv/dv_top_local.v]], [[libs.cmd|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/ohLocal/libs.cmd]] and [[dut_mands_axi_elink.v|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/ohLocal/dut_mands_axi_elink.v]]) updated.
 
-### Scripts to display waveforms
+### Working with GTKWave
 
-The more important addition it to provide a set of generic tcl scripts that will assist with adding signals to the gtkwave display once the simulation run has been completed.  Gtkwave allows you to add signals from the simulation results by hand and then saving the configuration for use on a later simulation run.
+The more important addition it to provide a set of generic tcl scripts that will assist with adding signals to the gtkwave display once the simulation run has been completed.
+
+Gtkwave allows you to add signals from the simulation results by hand and then saving the configuration for use on a later simulation run.  In the picture below the dv_top tree is expanded and the clk wire is selected and the Append button is pressed to add the clk signal to the waveform display:
 
 [[GTKWave-AddSignal.png]]
+
+### Scripts to display waveforms
 
 All the operations that are done via the user interface of Gtkwave can also be performed via tcl scripts.  The scripts that I have added provides a way of loading groups of signals from various places in the design in a consistent way.  So for example the oh transaction (a 104 bit wide vector) can be displayed in portions that are significant (read / write, address, data, core id etc).
 
 [[GTKWave-Transaction.png]]
 
+Using the tcl scripts that I provide, allows you to view various parts of the design in a consistent way and is flexible because when the design is changed and signal names are modified and a new simulation run is completed the original waveform display is immediately available and editing a few tcl scripts allows the signal names that have changed to be included in the updated display.
 
+#### Helper scripts
+
+At the most basic level the [[addhelpers.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/local/bin/addhelpers.tcl]] script provides tcl procedures to:
+
+- `addVector`: add specific elements from a large vector to a named group
+- `addSignals`: add variable number of signals
+- `addModuleSignals`: add a variable number of signals from a module
+- `addGroup`: add variable number of signals from a module to a named group
+- `SetFocus`: set focus on a specific group, in preparation for moving, closing etc
+- `moveSetFocus`: move the previously selected group
+- `closeGroup`: close or collapse the group to display just the name
+- `closeGroupDeleteSignal`: close the group and delete the named signal
+- `collapseGroup`: collapse a named group
+
+#### Using the Helper scripts
+
+Typically when adding a new wire to the display the user requires that the wire is added in a particular location after a named entry or group.  This anchor signal is provided by the user of the procedure and then after the anchor signal may be deleted.  For example in the [[addfifo.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/local/bin/addfifo.tcl]] script the `sys_clk` signal is used to anchor all the required signal groups and then at the end `sys_clk` is cut because this is already on the waveform display and is not needed in many places.
+
+There are other examples of the use of the basic helper scripts in other procedures, but the best way to understand is to try and use them. Create a simple script in the ohLocal folder and read in the file in GTKWave with {File; Read Tcl Script File}
+
+```
+#!/usr/bin/tclsh
+#
+
+# toggle the hierarchy to ensure that the correct signal is selected
+gtkwave::/Edit/Toggle_Trace_Hier
+
+source ../local/bin/addhelpers.tcl
+set elink elink0
+set module "dv_top.dut.$elink"
+set signal "sys_clk"
+addGroup mygroup $module $signal txrr_access txrr_packet txrr_wait
+
+# Expand the group so that you can see the added signals
+gtkwave::/Edit/Toggle_Group_Open|Close
+
+# un-toggle the hierarchy after using the helpers
+gtkwave::/Edit/Toggle_Trace_Hier
+
+# Zoom to the place on the screen of interest
+gtkwave::setWindowStartTime 17.9us
+gtkwave::setZoomRangeTimes 17.9us 18us
+```
+
+#### Displaying signals from more complex modules
+
+The following is a list groups of signals that have already been created:
+
+- `addAxiElink`: adds key signals from an axi_elink, see [[addaxielinkslavedvsignals.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/local/bin/addaxielinkslavedvsignals.tcl]] for an example of how to use this procedure
+- `addElink`: adds key signals from an elink
+- `addRegRdWr`: adds key signals from the core registers from and elink
+- `addExfer_Io`: adds signals from the io core module
+- `addEtx_Protocol`: adds signals from the protocol core module
+- `addErx_Protocol`: adds signals from the protocol core module
+- `addMMU`: adds signals from the mmu core module
+- `addEtx_Arbiter`: adds signals from the arbiter core module
+- `addErx_Arbiter`: adds signals from the arbiter core module
+- `addEcfg`: adds signals from the cfg core module
+- `addmailbox`: adds signals from the mailbox core module
+- `addEmem`: adds signals from the memory module
+- `addTransaction`: adds signals from a transaction, see [[addelink.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/local/bin/addelink.tcl]] for an example of how to use this procedure
+- `addfifo`: adds key signals from a fifo, see [[addfifo.tcl|https://github.com/peteasa/parallella-fpga/blob/elink-redesign/local/bin/addfifo.tcl]] for an example of how to use this procedure
 
 
 [Feedback is always welcome](https://parallella.org/forums/viewtopic.php?f=51&t=1772&p=15815#p15815)
