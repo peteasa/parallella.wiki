@@ -1,8 +1,8 @@
-<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / HDL Simulation with Verilator</sup>
+<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / HDL Simulation with IVerilog</sup>
 
 ### Introduction
 
-Simulation of designs is an important part of the development cycle.  This tutorial introduces the reader to simulation with Verilator and displaying simulation results with gtkwave.  This design flow may be used with the [[oh|https://github.com/parallella/oh]] fpga design (see https://github.com/parallella/oh/blob/master/verilog/verilog_faq.md).
+Simulation of designs is an important part of the development cycle.  This tutorial introduces the reader to simulation with Icarus Verilog and displaying simulation results with gtkwave.  This design flow may be used with the [[oh|https://github.com/parallella/oh]] fpga design (see https://github.com/parallella/oh/blob/master/verilog/verilog_faq.md).
 
 Assuming you have already become familar with the tutorials available in the [[Open Hardware for Chips and FPGAs|https://github.com/parallella/oh]] project at https://github.com/parallella/oh/tree/master/verilog, this tutorial provides some additional help with getting started.  I wrote this having spent some weeks trying to keep up with the latest changes in the oh project.
 
@@ -12,10 +12,10 @@ A benefit of separating the design verification and the hdl implementation devel
 
 ### Preparation
 
-Install the simulator (http://www.veripool.org/wiki/verilator) and the waveform viewer (http://gtkwave.sourceforge.net/).  Assuming you are using a Ubuntu machine:
+Install the simulator (http://iverilog.icarus.com/) and the waveform viewer (http://gtkwave.sourceforge.net/).  Assuming you are using a Ubuntu machine:
 
 ```bash
-$ sudo apt-get install verilator gtkwave
+$ sudo apt-get install iverilog gtkwave
 ```
 
 ### Design flow
@@ -129,4 +129,4 @@ The following is a list groups of signals that have already been created:
 
 [Feedback is always welcome](https://parallella.org/forums/viewtopic.php?f=51&t=1772&p=15815#p15815)
 
-<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / HDL Simulation with Verilator</sup>
+<sup>[[Home|Home]] / [[Tutorial Index|Tutorial-index]] / HDL Simulation with IVerilog</sup>
