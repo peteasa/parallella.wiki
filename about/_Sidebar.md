@@ -1,4 +1,4 @@
-**About parallella-yoctobuild**
+**About parallella**
 
 **Introduction**
 - [About Project](parallella-overview)
