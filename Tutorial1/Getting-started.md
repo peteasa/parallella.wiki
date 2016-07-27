@@ -22,7 +22,7 @@ $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib bu
 
 ### Installing required software for Xilinx fpga development
 
-To use the parallella template project `./parallella-fpga/7020_hdmi` you need to install Vivado 2014.4.1 see http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2014-4.html, download 2014.4 (Design Suite version) and 2014.4.1 update (only works with the Design Suite version)
+THIS STEP IS OPTIONAL.  To use the parallella template project `./parallella-fpga/7020_hdmi` you need to install Vivado 2014.4.1 see http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2014-4.html, download 2014.4 (Design Suite version) and 2014.4.1 update (only works with the Design Suite version)
 
 ### Cloning this repository
 
@@ -32,7 +32,13 @@ $ git clone git@github.com:peteasa/parallella
 $ cd parallella
 ```
 
-Checkout the branch that provides the versions that you want to use then to prepare the environment and download the necessary git submodules, you need to run the `initgitsubmodules.sh` script. This only needs to be done once:
+Checkout the branch that provides the versions that you want to use.  For this tutorial lets use the meta-example layer to demonstrate how to "grow your own" version of linux when you are more familar with the process:
+
+```bash
+$ git checkout parallella-elink-redesign
+```
+
+Then to prepare the environment and download the necessary git submodules, you need to run the `initgitsubmodules.sh` script. This only needs to be done once:
 
 ```bash
 $ source initgitsubmodules.sh

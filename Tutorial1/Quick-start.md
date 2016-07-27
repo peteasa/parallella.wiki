@@ -10,17 +10,23 @@ Clone https://github.com/peteasa/parallella.git repository:
 $ git clone https://github.com/peteasa/parallella.git
 ```
 
-then in the parallella directory run:
+Choose the branch that you want to work with.  Default is [elink-redesign](https://github.com/peteasa/parallella/tree/elink-redesign).  This will make available all the sources that build an SD card with parallella-linux, oh fpga with hdmi interface.  The build step does not actually do the fpga build so you dont have to have xilinx tools installed.  Other branches are described on the [wiki home page](https://github.com/peteasa/parallella/wiki).
 
 ```bash
 $ cd parallella
+$ git checkout elink-redesign
+```
+
+then in the parallella directory run:
+
+```bash
 $ ./initgitsubmodules.sh
 ```
 
 Alternatively if you are updating to the latest version:
 
 ```bash
-$ source updatesubmodules.sh
+$ source ./updatesubmodules.sh
 ```
 
 Before you start for the kernel and linux build ensure you have the necessary linux build tools
@@ -33,18 +39,20 @@ Start the Yocto build
 
 ```bash
 $ cd parallella-yoctobuild
-$ source prepareyoctobuild.sh
+$ source ./prepareyoctobuild.sh
 ```
 
 This will change the path to the parallella-yoctobuild/build_parallella folder where you can build the yocto release
 
 ```bash
-$ bitbake hdmi-image-example
+$ bitbake hdmi-image
 ```
 
 DONT FORGET: do not press CTRL-C `more than once` to stop a bitbake build because you can corrupt the cache and cause many hours of failing builds for unexplained reasons.
 
 ### Files to change to add a new FPGA ###
+
+Assuming you have used the parallella-elink-redesign branch to make meta-example available (or just look at files in [meta-example](https://github.com/peteasa/meta-example))
 
 `parallella/parallella-yoctobuild/meta-example/recipes-bsp/bitstream/parallella-hdmi-bitstream.bbappend`
 Add your git repository that contains your updated FPGA bitstream for example

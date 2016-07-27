@@ -4,7 +4,7 @@
 
 ### Configuring the Linux distribution
 
-In the previous step the parallella-yoctobuild submodule was populated with various folders and submodules from the [[Yocto project and community|https://www.yoctoproject.org/about]].  The basic principle of Yocto is that there are recipes built in layers with increasing priority.  By defining a new layer (meta-example) in this case, we can inherit build steps from other layers to construct a Linux distribution that is taylored to our own requirements.  Because we inherit most of the complex build steps we only have to override a few details to build our system.  Look in parallella/parallella-yoctobuild/meta-example/conf/layer.conf to see that we are adding recipes from our .bb files from any folder named recipes* under meta-example.
+In the previous step the parallella-yoctobuild submodule was populated with various folders and submodules from the [[Yocto project and community|https://www.yoctoproject.org/about]].  The basic principle of Yocto is that there are recipes built in layers with increasing priority.  By defining a new layer (meta-example) in this case, we can inherit build steps from other layers to construct a Linux distribution that is taylored to our own requirements.  Because we inherit most of the complex build steps we only have to override a few details to build our system.  Look in parallella/parallella-yoctobuild/meta-example/conf/layer.conf to see that we are adding recipes from our .bb files from any folder named recipes* under meta-example. (Tip: meta-example is not in the file system? fear not and look at the last section on this page)
 
 ```
 BBFILES := "${BBFILES} ${LAYERDIR}/recipes*/*/*.bb"
@@ -43,10 +43,11 @@ and the appropriate git commit ID is specified in the SRCREV definition.
 
 Now you have had a very quick overview of the files that define the distribution it is time to actually sit back and wait for the build machine to build Linux.
 
-In the folder parallella/parallella-yoctobuild/ prepare the yocto environment and move to the build_parallella folder by typing
+In the folder parallella/parallella-yoctobuild/meta-example prepare the yocto environment and move to the build_parallella folder by typing
 
 ```bash
-$ source prepareyoctobuild.sh
+$ cd parallella/parallella-yoctobuild/meta-example
+$ source prepareexampleyoctobuild.sh
 ```
 
 Do the Yocto build
@@ -55,5 +56,28 @@ $ bitbake hdmi-image-example
 ```
 
 Then create the SD card from the files in folder parallella/parallella-yoctobuild/build_parallella/tmp/deploy/images/parallella-hdmi.
+
+### Other options
+
+Depending on the branch that you have selected the meta-example layer might not have appeared in parallella/parallella-yoctobuild/meta-example.  Fear not!  Each of the branches has a perpareyoctobuild.sh script in parallella/parallella-yoctobuild that you can use.  The overrides that are provided by [meta-example](https://github.com/peteasa/meta-example) are not present, but it should be possible to create the linux distribution.
+
+Look for files that contain "IMAGE_INSTALL" to get an idea of the available images you can create:
+```bash
+$ cd parallella/parallella-yoctobuild
+$ grep -ir IMAGE_INSTALL * | grep .bb | grep -v .bbclass
+```
+
+meta-parallella/recipes-parallella/images/hdmi-image.bb is an image that I provide that will build the Epipany SDK from source (bitbake hdmi-image)<br>
+meta-parallella/recipes-epiphany/images/core-image-epiphany.bb will create an image with the official Epiphany SDK binaries (bitbake core-image-epiphany)<br>
+poky/meta/recipes-sato/images/core-image-sato.bb will create a full gui image with X11 support<br>
+
+The hidden magic here is that the build folder that is created has a config file (parallella/parallella-yoctobuild/build_parallella/conf/local.conf) that contains the magic line:
+```
+MACHINE ?= "parallella-hdmi"
+```
+
+Provided this line has not been overridden by the recipes then the parallella-linux with hdmi support will be built even if you build a "standard" yocto image like core-image-sato.
+
+If you have read and understood and tried this out then congratulate yourself because you have begun understand a bit about the power and flexibility of the yocto build system!  If you want to read more about yocto then start with my yocto wiki page [Basic syntax](https://github.com/peteasa/parallella-yoctobuild/wiki/Basic-syntax) that contains links to other places.
 
 <sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Initial Setup|Getting-started]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Creating the SD Card|Create-SD-card]]</sup>
