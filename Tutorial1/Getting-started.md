@@ -22,7 +22,7 @@ $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib bu
 
 ### Installing required software for Xilinx fpga development
 
-THIS STEP IS OPTIONAL.  To use the parallella template project `./parallella-fpga/7020_hdmi` you need to install Vivado 2014.4.1 see http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2014-4.html, download 2014.4 (Design Suite version) and 2014.4.1 update (only works with the Design Suite version)
+THIS STEP IS OPTIONAL:  To use the parallella template project `./parallella-fpga/7020_hdmi` you need to install the version of Vivado specified in https://github.com/peteasa/parallella-fpga/tree/elink-redesign/AdiHDLLib/README.md (or whatever branch you are using).  At the time of writing this was Vivado 2015.2.1 see http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2015-2.html, download 2015.2 (Design Suite version) and 2015.2.1 update (only works with the Design Suite version)
 
 ### Cloning this repository
 
