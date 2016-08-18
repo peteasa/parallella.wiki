@@ -11,7 +11,7 @@ I have chosen to take a small set of library objects from those found at https:/
 I have also added a top level Makefile and archived the first version of the 7020_hdmi project.. So to build the Analog Devices Inc libraries at parallella-fpga/AdiHDLLib and the two projects (7020_hdmi and 7010_hdmi).  The method is quite easy.. just run make..
 
 ```bash
-$ /opt/xilinx/Vivado/2015.2/settings64.sh
+$ source /opt/xilinx/Vivado/2015.2/settings64.sh
 $ cd parallella/parallella-fpga
 $ make
 ```
