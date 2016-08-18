@@ -32,7 +32,12 @@ $ git clone git@github.com:peteasa/parallella
 $ cd parallella
 ```
 
-Checkout the branch that provides the versions that you want to use.  For this tutorial lets use the meta-example layer to demonstrate how to "grow your own" version of linux when you are more familar with the process:
+Checkout the branch that provides the versions that you want to use.  If you want the very latest then the default branch (elink-redesign) is good for you.
+
+- [elink-redesign](https://github.com/peteasa/parallella-yoctobuild) - is the branch I tend to use at the moment because I have been working with the [oh](https://github.com/parallella/oh) fpga
+- [parallella-elink-redesign](https://github.com/peteasa/parallella-yoctobuild/tree/parallella-elink-redesign) - contains an example layer [meta-example](https://github.com/peteasa/meta-example) that demonstrates how to extend the yocto build to add your own design
+
+For this tutorial lets use the meta-example layer to demonstrate how to "grow your own" version of linux when you are more familar with the process:
 
 ```bash
 $ git checkout parallella-elink-redesign
