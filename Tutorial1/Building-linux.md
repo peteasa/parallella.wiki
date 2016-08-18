@@ -78,6 +78,6 @@ MACHINE ?= "parallella-hdmi"
 
 Provided this line has not been overridden by the recipes then the parallella-linux with hdmi support will be built even if you build a "standard" yocto image like core-image-sato.
 
-If you have read and understood and tried this out then congratulate yourself because you have begun understand a bit about the power and flexibility of the yocto build system!  If you want to read more about yocto then start with my yocto wiki page [Basic syntax](https://github.com/peteasa/parallella-yoctobuild/wiki/Basic-syntax) that contains links to other places.
+If you have read and understood and tried this out then congratulate yourself because you have begun to understand a bit about the power and flexibility of the yocto build system!  If you want to read more about yocto then start with my yocto wiki page [Basic syntax](https://github.com/peteasa/parallella-yoctobuild/wiki/Basic-syntax) that contains links to other places.
 
 <sup>[[https://github.com/peteasa/parallella/wiki/images/nuvola/1leftarrow.png]][[Initial Setup|Getting-started]] [[https://github.com/peteasa/parallella/wiki/images/nuvola/1rightarrow.png]][[Creating the SD Card|Create-SD-card]]</sup>
