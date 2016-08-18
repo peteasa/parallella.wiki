@@ -67,9 +67,9 @@ $ cd parallella/parallella-yoctobuild
 $ grep -ir IMAGE_INSTALL * | grep .bb | grep -v .bbclass
 ```
 
-meta-parallella/recipes-parallella/images/hdmi-image.bb is an image that I provide that will build the Epipany SDK from source (bitbake hdmi-image)<br>
-meta-parallella/recipes-epiphany/images/core-image-epiphany.bb will create an image with the official Epiphany SDK binaries (bitbake core-image-epiphany)<br>
-poky/meta/recipes-sato/images/core-image-sato.bb will create a full gui image with X11 support<br>
+- meta-parallella/recipes-parallella/images/hdmi-image.bb is an image that I provide that will build the Epipany SDK from source (bitbake hdmi-image)<br>
+- meta-parallella/recipes-epiphany/images/core-image-epiphany.bb will create an image with the official Epiphany SDK binaries (bitbake core-image-epiphany)<br>
+- poky/meta/recipes-sato/images/core-image-sato.bb will create a full gui image with X11 support<br>
 
 The hidden magic here is that the build folder that is created has a config file (parallella/parallella-yoctobuild/build_parallella/conf/local.conf) that contains the magic line:
 ```
