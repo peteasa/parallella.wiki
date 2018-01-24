@@ -15,4 +15,4 @@ Try following the [Getting Started Tutorial](Getting-started) to get going witho
 | The Project | Tutorial | HDL Project | Examples Project | Yocto Project |
 |:---:|:---:|:---:|:---:|:---:|
 | [[images/nuvola/folder_home.png]] | [[images/nuvola/package_edutainment.png]] | [[images/nuvola/ksim_cpu.png]] | [[images/nuvola/source_c.png]] | [[images/nuvola/source_py.png]] |
-| [[Main project]https://github.com/peteasa/parallella/tree/elink-redesign] | [[Tutorials|Tutorial-index]] | [[HDL Project]|https://github.com/peteasa/parallella-fpga/tree/elink-redesign] | [[Examples Project|https://github.com/peteasa/examples/tree/elink-redesign ]] | [[Yocto Project]|(https://github.com/peteasa/parallella-yoctobuild/wiki/Home) |
+| [[Main project](https://github.com/peteasa/parallella/tree/elink-redesign)] | [[Tutorials|Tutorial-index]] | [[HDL Project]|https://github.com/peteasa/parallella-fpga/tree/elink-redesign] | [[Examples Project|https://github.com/peteasa/examples/tree/elink-redesign ]] | [[Yocto Project]|(https://github.com/peteasa/parallella-yoctobuild/wiki/Home) |
